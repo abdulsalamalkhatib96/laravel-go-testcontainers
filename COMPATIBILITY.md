@@ -10,7 +10,7 @@ The official [framework source](https://github.com/laravel/go-framework/tree/v0.
 | mysql:8.4.9 | 3306 | SELECT 1 and current database, utf8mb4 |
 | redis:7.4.9 | 6379 | PING, SET, GETDEL |
 | mongo:7.0.32 | 27017 | authenticated primary ping, optional rs0 |
-| rabbitmq:4.2.5 | 5672 | AMQP confirm, delivery and ack |
+| rabbitmq:4.4.1 | 5672 | AMQP confirm, delivery and ack |
 | clickhouse/clickhouse-server:25.8.18.1 | 8123 | HTTP SELECT 1 and current database |
 
 Ports are container-side. Host ports are assigned dynamically. Registry metadata lists Linux amd64 and arm64 for these tags. Runtime CI targets Linux amd64 only. macOS jobs cover Go tests and integration code compilation. Image tags may be republished. No digest or vulnerability guarantee is implied.

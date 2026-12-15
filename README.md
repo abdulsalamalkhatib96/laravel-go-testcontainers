@@ -57,3 +57,5 @@ INTEGRATION_REQUIRED=1 go test -tags integration -count=1 -p 1 ./...
 The integration build tag selects live tests. Every selected test requires Docker unconditionally. The environment flag records CI intent and does not select tests by itself. No SQLite or simulated service fallback is used.
 
 [Lifecycle and errors](docs/architecture.md) · [Troubleshooting](docs/troubleshooting.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
+RabbitMQ fixtures now use 4.4.1 to exercise the queue driver's quorum delivery contract. Startup panics in provider workers cancel pending starts and trigger reverse-order cleanup of acquired fixtures. See [MIT license](LICENSE).

@@ -32,7 +32,7 @@ func imageOf(s Service) string {
 	case MongoDB:
 		return "mongo:7.0.32"
 	case RabbitMQ:
-		return "rabbitmq:4.2.5"
+		return "rabbitmq:4.4.1"
 	case ClickHouse:
 		return "clickhouse/clickhouse-server:25.8.18.1"
 	}

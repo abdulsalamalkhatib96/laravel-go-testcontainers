@@ -74,3 +74,18 @@ func FuzzNetworkAlias(f *testing.F) {
 		}
 	})
 }
+
+func TestProviderPanicRollsBack(t *testing.T) {
+	var freed atomic.Int32
+	_, err := run(t.Context(), t, SuiteSpec{Services: []Node{{Name: "db", Spec: Spec{Service: Postgres}}, {Name: "cache", Spec: Spec{Service: Redis}, DependsOn: []string{"db"}}}}, func(_ context.Context, f *Fixture, name string, _ *tc.DockerNetwork) error {
+		f.owner.stop = func(context.Context) error { freed.Add(1); return nil }
+		if name == "cache" {
+			panic("private provider diagnostic")
+		}
+		return nil
+	})
+	var typed *Error
+	if !errors.As(err, &typed) || typed.Stage != Startup || typed.Service != Redis || freed.Load() != 2 {
+		t.Fatalf("startup error %v, released %d", err, freed.Load())
+	}
+}

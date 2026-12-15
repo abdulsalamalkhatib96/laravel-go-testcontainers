@@ -132,6 +132,13 @@ func run(ctx context.Context, t testing.TB, spec SuiteSpec, start launchFunc) (*
 			s.fixtures[n.Name] = f
 			s.order = append(s.order, n.Name)
 			wg.Go(func() {
+				// Convert provider panics inside the worker so acquired resources still roll back.
+				defer func() {
+					if recover() != nil {
+						errs[i] = &Error{n.Spec.Service, Startup, errors.New("container provider panicked")}
+						cancel()
+					}
+				}()
 				select {
 				case sem <- struct{}{}:
 					defer func() { <-sem }()
