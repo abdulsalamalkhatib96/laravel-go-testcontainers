@@ -1,0 +1,77 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', LICENSE]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+        go: ['1.27.0', '1.27.5']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: ${{ matrix.go }}
+      - run: |
+          test -z "$(gofmt -l .)"
+          go mod tidy -diff
+          go mod verify
+          go vet ./...
+          go vet -tags integration ./...
+          go test -cover ./...
+          go test -race ./...
+      - if: matrix.os == 'ubuntu-24.04' && matrix.go == '1.27.5'
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          govulncheck ./...
+  integration:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      INTEGRATION_REQUIRED: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [postgres, mysql, redis, mongodb, rabbitmq, clickhouse, examples]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+      - env:
+          SERVICE: ${{ matrix.service }}
+        run: |
+          docker info >/dev/null
+          if [ "$SERVICE" = examples ]; then
+            go test -race -count=1 -tags integration -p 1 ./examples/...
+          else
+            go test -race -count=1 -tags integration -run "^TestServices$/^${SERVICE}$" ./integration
+            if [ "$SERVICE" = mongodb ]; then
+              go test -race -count=1 -tags integration -run '^TestReplicaTransaction$' ./integration
+            fi
+          fi
+      - name: Detect orphan containers and networks
+        if: always()
+        run: |
+          for attempt in {1..30}; do
+            containers=$(docker ps -aq --filter label=org.testcontainers)
+            networks=$(docker network ls -q --filter label=org.testcontainers)
+            if [ -z "$containers$networks" ]; then exit 0; fi
+            sleep 2
+          done
+          echo "Remaining container IDs $containers, network IDs $networks"
+          exit 1
