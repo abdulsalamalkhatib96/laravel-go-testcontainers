@@ -7,7 +7,7 @@ require (
 	github.com/abdulsalamalkhatib96/laravel-go-clickhouse v0.0.0-20261215131108-69927a1fb29f
 	github.com/abdulsalamalkhatib96/laravel-go-grpc v1.0.1-0.20261215131109-eb8bddc67d76
 	github.com/abdulsalamalkhatib96/laravel-go-jwt v0.0.0-20261215130952-f742baa7e725
-	github.com/abdulsalamalkhatib96/laravel-go-localization v0.0.0-20261215130958-d6605738c857
+	github.com/abdulsalamalkhatib96/laravel-go-localization v0.0.0-20261215132123-871059b886f3
 	github.com/abdulsalamalkhatib96/laravel-go-model-states/laravel v1.1.1-0.20261215130951-956e8d2bbb61
 	github.com/abdulsalamalkhatib96/laravel-go-mongodb v0.10.1-0.20261215130942-c4deebe7c55b
 	github.com/abdulsalamalkhatib96/laravel-go-queue-rabbitmq v0.10.1-0.20261215130950-4fe80809fcda

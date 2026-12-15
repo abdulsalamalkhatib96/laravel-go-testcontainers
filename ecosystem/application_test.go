@@ -117,7 +117,7 @@ func TestApplication(t *testing.T) {
 	packages := []framework.Package{loc, pref, machine, ext, sqlbridge.Package{Manager: sql}, analytics.Package{Manager: reports}, chat.Package{Client: client},
 		mongo.New(func(c *mongo.Config) { c.URI = "mongodb://127.0.0.1:27017"; c.Database = tc.Namespace() }),
 		mq.NewPackage(func(c *mq.Config) { *c = mq.Config{URI: "amqp://127.0.0.1:5672/", Prefix: tc.Namespace()} })}
-	app := laraveltest.New(t, framework.Options{Drivers: []db.Driver{sqlite.Driver}, Packages: packages, Routes: framework.Routes{API: func(r *routing.Router, _ *config.Config) {
+	app := laraveltest.New(t, framework.Options{QueryListener: observe.Queries(tel), Drivers: []db.Driver{sqlite.Driver}, Packages: packages, Routes: framework.Routes{API: func(r *routing.Router, _ *config.Config) {
 		r.Middleware(observe.Middleware(tel), auth.Via(guard.Guard(svc, resolver))).Get("/ready", func(req *web.Request) *web.Response {
 			ctx := req.Context()
 			if auth.User[user](ctx).id != "active" || states.From(ctx) != machine || sqlbridge.From(ctx) != sql || analytics.From(ctx) != reports || rpc.From(ctx) == nil || mongo.From(ctx) == nil {
@@ -159,6 +159,9 @@ func TestApplication(t *testing.T) {
 	app.WithToken(token).WithHeader("Accept-Language", "ar").GetJSON("/api/ready").AssertOK().AssertSee("جاهز ok")
 	metrics, e := telemetrytest.Collect(t.Context(), reader)
 	check(t, e)
+	if _, ok := metrics["db.client.operation.duration"]; !ok {
+		t.Error("query metric missing")
+	}
 	if _, ok := metrics["http.server.request.duration"]; !ok {
 		t.Error("request metric missing")
 	}

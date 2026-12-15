@@ -2,7 +2,7 @@
 
 Authenticated, per-test services backed by the official Testcontainers Go modules. The core works in regular Go tests. The experimental Laravel Go adapter passes connection URLs into laraveltest without changing process variables.
 
-**Development snapshot.** No release tag yet. Use only with isolated, trusted Docker hosts. See [compatibility](COMPATIBILITY.md) for exact versions and limitations.
+**v1.0.0 core.** Use only with isolated, trusted Docker hosts. See [compatibility](COMPATIBILITY.md) for exact versions and limitations.
 
 ## First test
 
@@ -10,7 +10,7 @@ Install Go 1.27 and start Docker. In a clean directory run
 
 ```sh
 go mod init example.com/fixture-demo
-go get github.com/abdulsalamalkhatib96/laravel-go-testcontainers@main
+go get github.com/abdulsalamalkhatib96/laravel-go-testcontainers@v1.0.0
 ```
 
 Save this as postgres_test.go and run `go test -v -count=1 .`.

@@ -32,8 +32,8 @@ github.com/abdulsalamalkhatib96/laravel-go-grpc v1.0.1-0.20261215131109-eb8bddc6
 github.com/abdulsalamalkhatib96/laravel-go-grpc v1.0.1-0.20261215131109-eb8bddc67d76/go.mod h1:5AN+alk9qHXfMSRyU4ZzJEJKo3QxcFijbgMBMVYrrOc=
 github.com/abdulsalamalkhatib96/laravel-go-jwt v0.0.0-20261215130952-f742baa7e725 h1:nevxFUys/eshSZUd8uee4XkohjGI9CNMCrto8a+n3ec=
 github.com/abdulsalamalkhatib96/laravel-go-jwt v0.0.0-20261215130952-f742baa7e725/go.mod h1:USJYn5s6SR/0hZ+WRd7trmjhJY+9aOUAa/P/bVsyHU8=
-github.com/abdulsalamalkhatib96/laravel-go-localization v0.0.0-20261215130958-d6605738c857 h1:YB7VSQ04xZ/OWku9YS3zLv4+y5ROhMnnEIH7vUXrlsI=
-github.com/abdulsalamalkhatib96/laravel-go-localization v0.0.0-20261215130958-d6605738c857/go.mod h1:16TdDks9yVWpJYv6UXYvb5e3Rvnw5nCPMEj2voaLiAw=
+github.com/abdulsalamalkhatib96/laravel-go-localization v0.0.0-20261215132123-871059b886f3 h1:qGBCUkSFtjDWkfGr2rQ1w7FcPOM7f6SWiEOilYqqpA0=
+github.com/abdulsalamalkhatib96/laravel-go-localization v0.0.0-20261215132123-871059b886f3/go.mod h1:oj0Rcv09g2I07cEgaHTx/pyBQfYRBdGsjdLe6zMAhtw=
 github.com/abdulsalamalkhatib96/laravel-go-model-states v1.1.1-0.20261215130951-956e8d2bbb61 h1:t5AOn6FaFzySamf+HAx/R5MjYujSwxkUZ4YcL8BAKr4=
 github.com/abdulsalamalkhatib96/laravel-go-model-states v1.1.1-0.20261215130951-956e8d2bbb61/go.mod h1:QRpAAL76kHwm/64rVxORx6hlfiANQml9khIQCpzhU6c=
 github.com/abdulsalamalkhatib96/laravel-go-model-states/laravel v1.1.1-0.20261215130951-956e8d2bbb61 h1:bikSGYlQX8NaiPpWT5gkLkfFAjgzwBwaiQXmE3SSPMo=

@@ -13,7 +13,7 @@ go vet -tags integration ./...
 go test -race -count=3 ./...
 ```
 
-The application rejects an unauthenticated request. An Ed25519 access token authenticates an Arabic request. The route resolves Laravel services, reads memory-backed settings, runs native validation, filters a real in-memory SQLite table by tenant and deletion state, calls a scripted AI provider and records an OpenTelemetry request metric. The gRPC, model states, MongoDB, ClickHouse and SQL Server adapters are registered without opening external connections in this test. It does not contact paid AI providers.
+The application rejects an unauthenticated request. An Ed25519 access token authenticates an Arabic request. The route resolves Laravel services, reads memory-backed settings, runs native validation, filters a real in-memory SQLite table by tenant and deletion state, calls a scripted AI provider and records OpenTelemetry request and SQLite query metrics. A separate loopback collector checks successful mutual TLS and rejection without a client identity. The gRPC, model states, MongoDB, ClickHouse and SQL Server adapters are registered without opening external connections in this test. It does not contact paid AI providers.
 
 ## Docker contracts
 
