@@ -3,22 +3,23 @@ module github.com/abdulsalamalkhatib96/laravel-go-testcontainers/ecosystem
 go 1.27.5
 
 require (
-	github.com/abdulsalamalkhatib96/laravel-go-ai v0.0.0-20261215130941-cf0db6abe2b7
-	github.com/abdulsalamalkhatib96/laravel-go-clickhouse v0.0.0-20261215131108-69927a1fb29f
-	github.com/abdulsalamalkhatib96/laravel-go-grpc v1.0.1-0.20261215131109-eb8bddc67d76
-	github.com/abdulsalamalkhatib96/laravel-go-jwt v0.0.0-20261215130952-f742baa7e725
-	github.com/abdulsalamalkhatib96/laravel-go-localization v0.0.0-20261215132123-871059b886f3
-	github.com/abdulsalamalkhatib96/laravel-go-model-states/laravel v1.1.1-0.20261215130951-956e8d2bbb61
-	github.com/abdulsalamalkhatib96/laravel-go-mongodb v0.10.1-0.20261215130942-c4deebe7c55b
-	github.com/abdulsalamalkhatib96/laravel-go-queue-rabbitmq v0.10.1-0.20261215130950-4fe80809fcda
-	github.com/abdulsalamalkhatib96/laravel-go-settings v0.9.1-0.20261215131725-955adbd9e122
-	github.com/abdulsalamalkhatib96/laravel-go-settings/laravel v0.9.1-0.20261215131725-955adbd9e122
-	github.com/abdulsalamalkhatib96/laravel-go-soft-deletes v0.0.0-20261215131039-ce15f56a42a6
-	github.com/abdulsalamalkhatib96/laravel-go-sqlserver v0.0.0-20261215131037-8ea788ae9944
-	github.com/abdulsalamalkhatib96/laravel-go-sqlserver/laravel v0.0.0-20261215131236-7ad2f3e4a5cc
-	github.com/abdulsalamalkhatib96/laravel-go-telemetry v0.0.0-20261215131110-da78ba0beb7e
-	github.com/abdulsalamalkhatib96/laravel-go-testcontainers v0.0.0
-	github.com/abdulsalamalkhatib96/laravel-go-validation-rules v0.9.2-0.20261215130959-c5601731cffc
+	github.com/abdulsalamalkhatib96/laravel-go-ai v0.0.0-20261215192921-00d6c1b7315d
+	github.com/abdulsalamalkhatib96/laravel-go-clickhouse v1.0.0
+	github.com/abdulsalamalkhatib96/laravel-go-grpc v1.0.0
+	github.com/abdulsalamalkhatib96/laravel-go-jwt v0.0.0-20261215193055-dd3a5fe98625
+	github.com/abdulsalamalkhatib96/laravel-go-localization v1.0.0
+	github.com/abdulsalamalkhatib96/laravel-go-model-states/laravel v1.2.0
+	github.com/abdulsalamalkhatib96/laravel-go-mongodb v0.10.1-0.20261215193250-2977497aca6c
+	github.com/abdulsalamalkhatib96/laravel-go-queue-rabbitmq v0.10.1-0.20261215193803-e2ea39c6900f
+	github.com/abdulsalamalkhatib96/laravel-go-settings v0.9.1-0.20261215194120-0630eb42145e
+	github.com/abdulsalamalkhatib96/laravel-go-settings/laravel v0.9.1-0.20261215194120-0630eb42145e
+	github.com/abdulsalamalkhatib96/laravel-go-soft-deletes v1.0.0
+	github.com/abdulsalamalkhatib96/laravel-go-sqlserver v1.0.0
+	github.com/abdulsalamalkhatib96/laravel-go-sqlserver/laravel v0.0.0-20261215132516-029d4fb9a1d8
+	github.com/abdulsalamalkhatib96/laravel-go-telemetry v1.0.0
+	github.com/abdulsalamalkhatib96/laravel-go-testcontainers v1.0.0
+	github.com/abdulsalamalkhatib96/laravel-go-validation-rules v0.9.2-0.20261215194147-894f9aabb1f1
+	github.com/lib/pq v1.10.9
 	go.laravel.com v0.3.0
 	go.mongodb.org/mongo-driver/v2 v2.10.1
 	go.opentelemetry.io/otel/sdk/metric v1.48.0
@@ -31,10 +32,10 @@ require (
 	github.com/ClickHouse/ch-go v0.76.0 // indirect
 	github.com/ClickHouse/clickhouse-go/v2 v2.52.0 // indirect
 	github.com/Microsoft/go-winio v0.6.2 // indirect
-	github.com/abdulsalamalkhatib96/laravel-go-model-states v1.1.1-0.20261215130951-956e8d2bbb61 // indirect
+	github.com/abdulsalamalkhatib96/laravel-go-model-states v1.2.0 // indirect
 	github.com/andybalholm/brotli v1.3.0 // indirect
 	github.com/biter777/countries v1.7.5 // indirect
-	github.com/bowerbird-si/laravel-go-iban v0.1.0 // indirect
+	github.com/bowerbird-si/laravel-go-iban v0.2.0 // indirect
 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/cenkalti/backoff/v7 v7.0.3 // indirect
@@ -66,7 +67,6 @@ require (
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
 	github.com/joho/godotenv v1.5.1 // indirect
 	github.com/klauspost/compress v1.20.4 // indirect
-	github.com/lib/pq v1.10.9 // indirect
 	github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e // indirect
 	github.com/magiconair/properties v1.18.12 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
@@ -82,7 +82,7 @@ require (
 	github.com/moby/sys/userns v0.1.0 // indirect
 	github.com/moby/term v0.5.2 // indirect
 	github.com/ncruces/go-strftime v1.1.0 // indirect
-	github.com/nyaruka/phonenumbers/v2 v2.1.0 // indirect
+	github.com/nyaruka/phonenumbers/v2 v2.1.1 // indirect
 	github.com/opencontainers/go-digest v1.0.0 // indirect
 	github.com/opencontainers/image-spec v1.1.1 // indirect
 	github.com/paulmach/orb v0.14.0 // indirect
@@ -130,7 +130,7 @@ require (
 	go.uber.org/atomic v1.12.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/crypto v0.61.0 // indirect
-	golang.org/x/mod v0.43.0 // indirect
+	golang.org/x/mod v0.44.0 // indirect
 	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect

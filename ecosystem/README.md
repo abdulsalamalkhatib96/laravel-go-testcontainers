@@ -24,3 +24,18 @@ go test -race -tags integration -count=1 -timeout=15m -v -run '^TestServiceContr
 ```
 
 The suite passes generated fixture URLs directly into the public drivers. It checks RabbitMQ publish, reservation and acknowledgement, ClickHouse database identity, and a MongoDB write/read. Platform-specific and failure-injection tests remain in the individual repositories. Re-pin the root and adapter modules together after upgrades. Verify both test commands before using a new dependency graph.
+
+The main branch now combines tagged core modules with specific development
+revisions for unreleased fixes. The parent Testcontainers module remains a
+local replacement so each change tests its own fixture code.
+
+The RabbitMQ contract also starts PostgreSQL 16. It simulates an interruption
+after confirmed publication, reconstructs the settings audit repository,
+discovers the outstanding target and republishes the same event ID. It checks
+two deliveries against one durable, unique PostgreSQL receipt. Applications
+must commit their business changes and deduplication record atomically before
+acknowledging a message. The driver does not guarantee exactly-once delivery.
+
+The MongoDB contract compares a typed, tenant-scoped, soft-deleting repository
+with the validation adapter on the same collection. It checks a visible row,
+a different tenant, a deleted row and a missing ID.

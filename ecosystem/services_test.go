@@ -47,6 +47,7 @@ func TestServiceContracts(t *testing.T) {
 			}
 			break
 		}
+		t.Run("postgres_outbox_replay", func(t *testing.T) { verifyOutboxReplay(t, d) })
 	})
 	t.Run("clickhouse", func(t *testing.T) {
 		f := tc.Require(t.Context(), t, tc.Spec{Service: tc.ClickHouse, Timeout: 4 * time.Minute})
@@ -83,5 +84,6 @@ func TestServiceContracts(t *testing.T) {
 		if n != 1 {
 			t.Fatal("fixture count mismatch")
 		}
+		t.Run("tenant_visibility", func(t *testing.T) { verifyMongoVisibility(t, ctx, m) })
 	})
 }
