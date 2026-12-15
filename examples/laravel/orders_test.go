@@ -34,7 +34,9 @@ func TestCreateOrder(t *testing.T) {
 		}}},
 		Routes: laravel.Routes{API: func(r *routing.Router, _ *config.Config) {
 			r.Post("/orders", func(req *web.Request) *web.Response {
-				var order struct{ SKU string }
+				var order struct {
+					SKU string `json:"sku"`
+				}
 				if err := req.BindInto(&order); err != nil {
 					return web.Fail(err)
 				}
