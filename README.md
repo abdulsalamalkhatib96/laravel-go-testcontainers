@@ -59,3 +59,5 @@ The integration build tag selects live tests. Every selected test requires Docke
 [Lifecycle and errors](docs/architecture.md) · [Troubleshooting](docs/troubleshooting.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 RabbitMQ fixtures now use 4.4.1 to exercise the queue driver's quorum delivery contract. Startup panics in provider workers cancel pending starts and trigger reverse-order cleanup of acquired fixtures. See [MIT license](LICENSE).
+
+See the [14-repository Laravel Go integration suite](ecosystem/README.md) for the pinned application and live Docker contracts.
