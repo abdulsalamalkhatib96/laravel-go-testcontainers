@@ -1,4 +1,14 @@
-# laravel-go-testcontainers
+# ![Laravel Go Testcontainers • Isolated integration tests](https://raw.githubusercontent.com/abdulsalamalkhatib96/abdulsalamalkhatib96/main/banners/testcontainers.png)
+
+[![Tagged v1.0.0](https://img.shields.io/badge/tag-v1.0.0-096879?style=flat-square)](https://github.com/abdulsalamalkhatib96/laravel-go-testcontainers/tree/v1.0.0)
+[![CI on main](https://github.com/abdulsalamalkhatib96/laravel-go-testcontainers/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/abdulsalamalkhatib96/laravel-go-testcontainers/actions/workflows/ci.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-14324c?style=flat-square)](LICENSE)
+
+[Example](#first-test) · [All 14 packages](https://github.com/abdulsalamalkhatib96/abdulsalamalkhatib96/blob/main/PACKAGES.md) · [Releases](https://github.com/abdulsalamalkhatib96/laravel-go-testcontainers/releases) · [Issues](https://github.com/abdulsalamalkhatib96/laravel-go-testcontainers/issues)
+
+| Tagged version | Go module | Laravel Go target | Status |
+| --- | --- | --- | --- |
+| [v1.0.0](https://github.com/abdulsalamalkhatib96/laravel-go-testcontainers/tree/v1.0.0) | 1.27.0+ | v0.3.0 | Stable core · experimental adapter |
 
 Authenticated, per-test services backed by the official Testcontainers Go modules. The core works in regular Go tests. The experimental Laravel Go adapter passes connection URLs into laraveltest without changing process variables.
 
